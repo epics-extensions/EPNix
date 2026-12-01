@@ -22,19 +22,9 @@ maven.buildMavenPackage rec {
     ./fix-maven-plugin-versions.patch
   ];
 
-  buildOffline = true;
   mvnJdk = jdk25_headless;
-  mvnHash = "sha256-5jjM3lG5Mp7AI80lvSMpj/LumRG7wdsSnKGUO3fuRDo=";
+  mvnHash = "sha256-Lh9mFqHFz1BaJATHmrkTczF5nxgPh3PlJTZJiA/nUwU=";
   mvnParameters = "-Dmaven.javadoc.skip=true -Dmaven.source.skip=true -Pdeployable-jar";
-
-  # Dynamic test dependencies
-  # which aren't picked up by go-offline-maven-plugin
-  manualMvnArtifacts = [
-    "org.springframework.boot:spring-boot-maven-plugin:4.0.0-RC1"
-    "org.apache.maven.surefire:surefire-junit-platform:3.5.4"
-    "org.junit.platform:junit-platform-launcher:1.12.2"
-    "org.jacoco:org.jacoco.agent:0.8.10:jar:runtime"
-  ];
 
   nativeBuildInputs = [ makeWrapper ];
 
