@@ -36,18 +36,10 @@ maven.buildMavenPackage rec {
     })
   ];
 
-  buildOffline = true;
   mvnJdk = jdk25_headless;
-  mvnHash = "sha256-YQiff5pAw+fMxsGuUqnF2Iv68o4Gbnx0hIlJKmu7RSc=";
+  mvnHash = "sha256-KIPDlynuGVvaMzBPgWG2h2C5XKAsCBye5VFBc87Y3uE=";
   # Tests require setting up Elasticsearch and Docker
   mvnParameters = "-Dproject.build.outputTimestamp=1980-01-01T00:00:02Z -DskipTests";
-
-  # Dynamic test dependencies
-  # which aren't picked up by go-offline-maven-plugin
-  manualMvnArtifacts = [
-    "org.apache.maven.surefire:surefire-junit-platform:3.1.2"
-    "org.junit.platform:junit-platform-launcher:6.0.3"
-  ];
 
   nativeBuildInputs = [ makeWrapper ];
 
