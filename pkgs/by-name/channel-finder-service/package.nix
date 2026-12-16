@@ -37,7 +37,7 @@ maven.buildMavenPackage rec {
   ];
 
   mvnJdk = jdk25_headless;
-  mvnHash = "sha256-KIPDlynuGVvaMzBPgWG2h2C5XKAsCBye5VFBc87Y3uE=";
+  mvnHash = "sha256-lfE/uwyhXntIEoiXYs+R1fyTSq4qpgtsCqXmMGU2MeY=";
   # Tests require setting up Elasticsearch and Docker
   mvnParameters = "-Dproject.build.outputTimestamp=1980-01-01T00:00:02Z -DskipTests";
 
