@@ -26,6 +26,16 @@ Before contributing to EPNix
 you need to follow the contributing {doc}`../guides/prerequisites`,
 which covers forking EPNix and creating branches.
 
+## Start from the 25.11 branch
+
+To make sure that this tutorial is reproducible
+and that the `asyn` dependencies are consistent,
+start from the `nixos-25.11` EPNix branch:
+
+```bash
+git switch nixos-25.11
+```
+
 ## Create the package definition
 
 Create a new directory under <source:pkgs/by-name/support/>,
@@ -181,7 +191,7 @@ which you can use like this:
 
 ```{code-block} nix
 :caption: {file}`pkgs/by-name/support/{my-asyn}/package.nix` --- Fetching the source code
-:emphasize-lines: 4,13-18
+:emphasize-lines: 4,11-16
 
 {
   epnixLib,
@@ -340,7 +350,7 @@ edit your package file as follows:
 
 ```{code-block} nix
 :caption: {file}`pkgs/by-name/support/{my-asyn}/package.nix` --- Adding EPICS dependencies
-:emphasize-lines: 5-7,14-18
+:emphasize-lines: 5-7,12-16
 
 {
   epnixLib,
@@ -431,7 +441,7 @@ Edit your package as follows:
 
 ```{code-block} nix
 :caption: {file}`pkgs/by-name/support/{my-asyn}/package.nix` --- Adding the `rpcsvc-proto` build tool
-:emphasize-lines: 5,15
+:emphasize-lines: 5,13
 
 {
   epnixLib,
@@ -454,7 +464,7 @@ mkEpicsPackage {
 If you {ref}`try to build <build-my-asyn>` the package,
 you should see the build progress further.
 
-### Adding native dependencies
+### Adding system dependencies
 
 The current version of our `my-asyn` package still doesn't build
 due to this error:
@@ -590,7 +600,7 @@ native libraries go into both `nativeBuildInputs` and `buildInputs`.
 
 ```{code-block} nix
 :caption: {file}`pkgs/by-name/support/{my-asyn}/package.nix` --- Adding the `libtirpc` library
-:emphasize-lines: 6,16-17
+:emphasize-lines: 6,16
 
 {
   epnixLib,
@@ -605,7 +615,10 @@ native libraries go into both `nativeBuildInputs` and `buildInputs`.
 mkEpicsPackage {
   # ...
 
-  nativeBuildInputs = [ rpcsvc-proto libtirpc ];
+  nativeBuildInputs = [
+    rpcsvc-proto
+    libtirpc
+  ];
   buildInputs = [ libtirpc ];
 
   # ...
@@ -638,13 +651,12 @@ using the special `local_config_site` argument of `mkEpicsPackage`:
 
 ```{code-block} nix
 :caption: {file}`pkgs/by-name/support/{my-asyn}/package.nix` --- Setting `TIRPC=YES` in `asyn`'s {file}`configure/CONFIG_SITE.local`
-:emphasize-lines: 6-8
+:emphasize-lines: 5-7
 
 # ...
 mkEpicsPackage {
   # ...
 
-  inherit local_release;
   local_config_site = {
     TIRPC = "YES";
   };
@@ -755,7 +767,7 @@ it goes into `nativeBuildInputs`.
 
 ```{code-block} nix
 :caption: {file}`pkgs/by-name/support/{my-asyn}/package.nix` --- Importing the patch
-:emphasize-lines: 5,19,23
+:emphasize-lines: 5,17,22
 
 {
   epnixLib,
@@ -777,7 +789,11 @@ mkEpicsPackage {
 
   # ...
 
-  nativeBuildInputs = [ pkg-config rpcsvc-proto libtirpc ];
+  nativeBuildInputs = [
+    pkg-config
+    rpcsvc-proto
+    libtirpc
+  ];
 
   # ...
 }
