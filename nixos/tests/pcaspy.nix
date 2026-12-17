@@ -26,7 +26,7 @@
         wants = [ "network-online.target" ];
         after = [ "network-online.target" ];
         serviceConfig.ExecStart =
-          pkgs.writers.writePython3 "pcaspy-server" { libraries = [ pkgs.python3Packages.pcaspy ]; }
+          pkgs.writers.writePython3 "pcaspy-server" { libraries = ps: [ ps.pcaspy ]; }
             ''
               # Script taken from:
               # https://github.com/paulscherrerinstitute/pcaspy/blob/59157d51f1913491f85d59b3141cf97116015822/example/dynamic_pv.py
