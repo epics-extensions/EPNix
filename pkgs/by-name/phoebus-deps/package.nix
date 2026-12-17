@@ -63,7 +63,7 @@ stdenv.mkDerivation (final: {
 
   outputHashAlgo = "sha256";
   outputHashMode = "recursive";
-  outputHash = "sha256-Hbb6lvBstGuFg9u9XmxdsUVFTYBq9II1bANt1eIqiVM=";
+  outputHash = "sha256-+BJjgtOAIRay1IyAX9LgH6C1Q7OQnEVSkXyVKRMhHY8=";
 
   doCheck = false;
 

@@ -22,6 +22,11 @@ buildPythonPackage (finalAttrs: {
     hash = "sha256-X+75FAU+NCHwXjQY+d02GFvvdrsprhkBZWkR5+V+YWQ=";
   };
 
+  patches = [
+    # https://github.com/paulscherrerinstitute/pcaspy/pull/108
+    ./python3-c-api.patch
+  ];
+
   build-system = [ setuptools ];
 
   nativeBuildInputs = [ swig ];
