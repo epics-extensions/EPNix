@@ -300,6 +300,8 @@ in
           "${
             config.environment.etc."ssl/certs/ca-certificates.crt".source
           }:/etc/ssl/certs/ca-certificates.crt"
+          "/etc/resolv.conf"
+          "/etc/nsswitch.conf"
         ];
 
         # Not set because since we have a chroot,

@@ -138,6 +138,29 @@ in
 }
 ```
 
+:::{caution}
+Note that if you already have services listening on port `8080`
+(e.g. Archiver Appliance, Olog, etc)
+then you want to change the default port (`8080`) of the `phoebus-alarm-logger` service,
+like so:
+
+```{code-block} nix
+:caption: {file}`phoebus-alarm.nix`
+:emphasize-lines: 8
+{ pkgs, ... }:
+let
+  # ...
+in
+{
+  # ...
+
+  services.phoebus-alarm-logger.settings."server.port" = 8081;
+  services.phoebus-alarm-logger.settings."bootstrap.servers" = kafkaListenSockAddr;
+
+  # ...
+}
+```
+
 From the Phoebus graphical client side,
 add this configuration:
 
@@ -248,7 +271,7 @@ Here is a list of options you might want to set:
       "org.phoebus.email/password" = "password";
       # Default address to be used for From:
       # if unspecified, then the last used "from" address is used
-      "org.phoebus.email/from" = "Sender <the.sender@my-company.org>";
+      "org.phoebus.applications.alarm/automated_email_sender" = "Sender <the.sender@my-company.org>";
     };
   };
 }
